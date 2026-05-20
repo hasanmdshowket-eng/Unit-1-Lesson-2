@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en-TH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1.2 – Comparing & Ordering Numbers | การเปรียบเทียบและเรียงลำดับจำนวน</title>
+    <style>
+        :root {
+            --navy: #1B2A4A;
+            --gold: #B8973E;
+            --cream: #FDF8F0;
+            --white: #FFFFFF;
+            --soft-gray: #F5F1EB;
+            --border: #D5C9B5;
+            --accent-green: #5A8F6A;
+            --accent-red: #C1554B;
+            --accent-blue: #4A7B9D;
+            --shadow: 0 4px 20px rgba(27, 42, 74, 0.10);
+            --shadow-lg: 0 12px 40px rgba(27, 42, 74, 0.14);
+            --radius: 14px;
+            --radius-sm: 8px;
+            --transition: 0.25s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Times New Roman', 'Baskerville', 'Georgia', 'TH Sarabun New', 'Angsana New', serif;
+            background: linear-gradient(170deg, #FDF8F0 0%, #F7EFE2 30%, #EDE3D3 100%);
+            color: #2C2416;
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 0;
+            font-size: 17px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── TOP HEADER BAR ── */
+        .top-ribbon {
+            background: linear-gradient(135deg, #1B2A4A 0%, #253D5B 50%, #1B2A4A 100%);
+            color: #FDF8F0;
+            text-align: center;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            border-bottom: 3px solid #B8973E;
+            font-weight: 700;
+        }
+        .top-ribbon span {
+            color: #E8CF8C;
+        }
+
+        /* ── MAIN CONTAINER ── */
+        .main-container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 18px 22px 40px;
+        }
+
+        /* ── HERO HEADER ── */
+        .hero-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 32px 36px 26px;
+            margin-bottom: 28px;
+            border-left: 7px solid #B8973E;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, rgba(184, 151, 62, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-card .curriculum-badge {
+            display: inline-block;
+            background: #F0E8D5;
+            color: #6B4F1D;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            margin-bottom: 10px;
+        }
+        .hero-card h1 {
+            font-size: 2.3rem;
+            color: #1B2A4A;
+            margin: 6px 0 4px;
+            letter-spacing: -0.3px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-card .thai-subtitle {
+            font-size: 1.35rem;
+            color: #5A4A2F;
+            font-weight: 400;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-card .meta-line {
+            font-size: 0.9rem;
+            color: #7A6E5C;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-card .meta-line strong {
+            color: #1B2A4A;
+        }
+
+        /* ── SECTION TITLES ── */
+        .section-title {
+            font-size: 1.5rem;
+            color: #1B2A4A;
+            border-bottom: 3px solid #B8973E;
+            padding-bottom: 7px;
+            margin: 32px 0 16px;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title .icon-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #1B2A4A;
+            color: #FDF8F0;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* ── STUDY TABLE ── */
+        .study-table-wrapper {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .study-table-wrapper .table-header-bar {
+            background: linear-gradient(135deg, #1B2A4A 0%, #253D5B 100%);
+            color: #FDF8F0;
+            padding: 14px 22px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        table.study-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+        table.study-table thead th {
+            background: #F5F1EB;
+            color: #1B2A4A;
+            font-weight: 700;
+            padding: 13px 14px;
+            border-bottom: 2px solid #D5C9B5;
+            text-align: left;
+            letter-spacing: 0.4px;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+        }
+        table.study-table tbody td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #E8E0D4;
+            vertical-align: top;
+        }
+        table.study-table tbody tr:hover {
+            background: #FDFAF5;
+        }
+        table.study-table tbody tr.row-highlight {
+            background: #FFFDF7;
+            border-left: 4px solid #B8973E;
+        }
+        table.study-table .tag {
+            display: inline-block;
+            background: #E8F0E8;
+            color: #3D6B45;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin: 2px 3px;
+        }
+        table.study-table .tag.blue-tag {
+            background: #E4ECF5;
+            color: #3A5F85;
+        }
+        table.study-table .tag.gold-tag {
+            background: #FDF3E0;
+            color: #8B6914;
+        }
+
+        /* ── VISUAL CARDS ROW ── */
+        .visuals-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        .visual-card {
+            flex: 1 1 300px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 22px 24px;
+            min-width: 280px;
+            transition: var(--transition);
+        }
+        .visual-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        .visual-card h3 {
+            color: #1B2A4A;
+            font-size: 1.15rem;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+            border-bottom: 2px dotted #D5C9B5;
+            padding-bottom: 8px;
+        }
+
+        /* ── ALLIGATOR VISUAL ── */
+        .alligator-demo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            font-size: 2.4rem;
+            padding: 10px;
+        }
+        .alligator-demo .num-box {
+            background: #F5F1EB;
+            border-radius: var(--radius-sm);
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #1B2A4A;
+            border: 2px solid #E8E0D4;
+            transition: var(--transition);
+            text-align: center;
+            min-width: 90px;
+        }
+        .alligator-demo .num-box.big {
+            background: #FFFDF7;
+            border-color: #B8973E;
+            box-shadow: 0 0 0 6px rgba(184, 151, 62, 0.10);
+            transform: scale(1.06);
+            color: #6B4F1D;
+        }
+        .alligator-demo .gator-mouth {
+            font-size: 3.2rem;
+            animation: chomp 1.6s ease-in-out infinite;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+        }
+        @keyframes chomp {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            40% {
+                transform: scale(1.18);
+            }
+            70% {
+                transform: scale(0.94);
+            }
+        }
+        .alligator-label {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #7A6E5C;
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        /* ── NUMBER LINE ── */
+        .number-line-container {
+            position: relative;
+            padding: 20px 10px 10px;
+            margin: 0 auto;
+            max-width: 600px;
+        }
+        .number-line-bar {
+            position: relative;
+            height: 6px;
+            background: linear-gradient(90deg, #B8973E 0%, #5A8F6A 50%, #1B2A4A 100%);
+            border-radius: 3px;
+            margin: 30px 30px 16px;
+        }
+        .number-line-bar .tick {
+            position: absolute;
+            top: -12px;
+            width: 3px;
+            height: 22px;
+            background: #1B2A4A;
+            border-radius: 2px;
+            transform: translateX(-50%);
+        }
+        .number-line-bar .tick-label {
+            position: absolute;
+            top: 22px;
+            transform: translateX(-50%);
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #1B2A4A;
+            white-space: nowrap;
+        }
+        .number-line-arrow-left,
+        .number-line-arrow-right {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: #1B2A4A;
+            font-weight: 700;
+        }
+        .number-line-arrow-left {
+            left: 0;
+        }
+        .number-line-arrow-right {
+            right: 0;
+        }
+        .number-line-caption {
+            text-align: center;
+            font-size: 0.88rem;
+            color: #5A4A2F;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        /* ── READING ACTIVITY ── */
+        .reading-section {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 26px 30px;
+            margin-bottom: 24px;
+            border-top: 5px solid #4A7B9D;
+        }
+        .reading-section h2 {
+            color: #1B2A4A;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+        .timer-display {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1B2A4A;
+            color: #FDF8F0;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-family: 'Times New Roman', 'Courier New', monospace;
+        }
+        .timer-display.warning {
+            background: #C1554B;
+            animation: pulse-warning 0.7s ease-in-out infinite;
+        }
+        @keyframes pulse-warning {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(193, 85, 75, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 18px rgba(193, 85, 75, 0);
+            }
+        }
+        .reading-prompts {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0;
+        }
+        .reading-prompts li {
+            padding: 10px 14px;
+            margin: 6px 0;
+            background: #FDFAF5;
+            border-left: 4px solid #B8973E;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .reading-prompts li:hover {
+            background: #FFFDF7;
+            border-left-color: #1B2A4A;
+        }
+        .reading-prompts li .check-icon {
+            color: #5A8F6A;
+            margin-right: 6px;
+            font-weight: 700;
+        }
+
+        /* ── QUIZ SECTION ── */
+        .quiz-section {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 26px 30px;
+            margin-bottom: 24px;
+            border-top: 5px solid #C1554B;
+        }
+        .quiz-section h2 {
+            color: #1B2A4A;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+        .quiz-question {
+            background: #FDFAF5;
+            border-radius: var(--radius-sm);
+            padding: 16px 18px;
+            margin: 12px 0;
+            border: 1px solid #E8E0D4;
+            transition: var(--transition);
+        }
+        .quiz-question:hover {
+            border-color: #B8973E;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .quiz-question .q-number {
+            display: inline-block;
+            background: #1B2A4A;
+            color: #FDF8F0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 8px;
+        }
+        .quiz-question .q-text {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #2C2416;
+            display: inline;
+        }
+        .quiz-question .options-row {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+        }
+        .quiz-question .options-row label {
+            cursor: pointer;
+            padding: 8px 16px;
+            background: #F5F1EB;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .quiz-question .options-row label:hover {
+            background: #E8E0D4;
+            border-color: #B8973E;
+        }
+        .quiz-question .options-row input[type="radio"] {
+            accent-color: #1B2A4A;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        .quiz-question .options-row input[type="radio"]:checked+span {
+            font-weight: 700;
+            color: #1B2A4A;
+        }
+
+        /* ── BUTTONS ── */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-family: 'Times New Roman', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: #1B2A4A;
+            color: #FDF8F0;
+            box-shadow: 0 4px 14px rgba(27, 42, 74, 0.3);
+        }
+        .btn-primary:hover {
+            background: #253D5B;
+            box-shadow: 0 6px 20px rgba(27, 42, 74, 0.4);
+            transform: translateY(-1px);
+        }
+        .btn-gold {
+            background: #B8973E;
+            color: #FDF8F0;
+            box-shadow: 0 4px 14px rgba(184, 151, 62, 0.3);
+        }
+        .btn-gold:hover {
+            background: #C9A84E;
+            box-shadow: 0 6px 20px rgba(184, 151, 62, 0.45);
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1B2A4A;
+            color: #1B2A4A;
+        }
+        .btn-outline:hover {
+            background: #1B2A4A;
+            color: #FDF8F0;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* ── RESULTS ── */
+        .results-panel {
+            background: #FFFDF7;
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            border: 2px solid #B8973E;
+            margin-top: 20px;
+            display: none;
+        }
+        .results-panel.show {
+            display: block;
+            animation: fadeInUp 0.45s ease;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .results-panel .score-big {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #1B2A4A;
+            text-align: center;
+        }
+        .results-panel .score-detail {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5A4A2F;
+            margin: 4px 0 16px;
+        }
+        .results-panel .grade-indicator {
+            display: inline-block;
+            padding: 8px 22px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+        .grade-excellent {
+            background: #E8F0E8;
+            color: #3D6B45;
+        }
+        .grade-good {
+            background: #E4ECF5;
+            color: #3A5F85;
+        }
+        .grade-needs-work {
+            background: #FDF3E0;
+            color: #8B6914;
+        }
+
+        /* ── NAME INPUT ── */
+        .name-input-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .name-input-row label {
+            font-weight: 700;
+            color: #1B2A4A;
+            white-space: nowrap;
+        }
+        .name-input-row input {
+            padding: 10px 16px;
+            border-radius: 25px;
+            border: 2px solid #D5C9B5;
+            font-family: 'Times New Roman', serif;
+            font-size: 1rem;
+            flex: 1 1 200px;
+            transition: var(--transition);
+            background: #FDFAF5;
+        }
+        .name-input-row input:focus {
+            outline: none;
+            border-color: #B8973E;
+            box-shadow: 0 0 0 4px rgba(184, 151, 62, 0.08);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .hero-card h1 {
+                font-size: 1.7rem;
+            }
+            .hero-card .thai-subtitle {
+                font-size: 1.1rem;
+            }
+            table.study-table {
+                font-size: 0.78rem;
+            }
+            table.study-table thead th,
+            table.study-table tbody td {
+                padding: 8px 6px;
+            }
+            .visuals-row {
+                flex-direction: column;
+            }
+            .alligator-demo {
+                gap: 8px;
+                font-size: 1.8rem;
+            }
+            .alligator-demo .num-box {
+                font-size: 1.3rem;
+                padding: 10px 14px;
+                min-width: 60px;
+            }
+            .alligator-demo .gator-mouth {
+                font-size: 2.4rem;
+            }
+            .quiz-question .options-row {
+                flex-direction: column;
+                gap: 6px;
+            }
+            .timer-display {
+                font-size: 1.2rem;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════ TOP RIBBON ═══════════════ -->
+    <div class="top-ribbon">
+        📐 Strand 1: Numbers &amp; Operations &nbsp;|&nbsp; Unit 1: Whole Numbers &nbsp;|&nbsp; <span>MA 1.1</span> &nbsp;|&nbsp; 🇹🇭 ภาษาไทย-อังกฤษ Bilingual
+    </div>
+
+    <!-- ═══════════════ MAIN CONTAINER ═══════════════ -->
+    <div class="main-container">
+
+        <!-- ── HERO CARD ── -->
+        <div class="hero-card">
+            <span class="curriculum-badge">📘 Grade 5 &nbsp;|&nbsp; ชั้น ป.5</span>
+            <h1>Lesson 1.2 – Comparing &amp; Ordering Numbers</h1>
+            <p class="thai-subtitle">บทที่ 1.2 – การเปรียบเทียบและเรียงลำดับจำนวน</p>
+            <p class="meta-line">
+                <strong>Strand:</strong> Numbers &amp; Operations &nbsp;⏐&nbsp;
+                <strong>Unit:</strong> Whole Numbers (จำนวนเต็ม) &nbsp;⏐&nbsp;
+                <strong>Range:</strong> Up to 1,000,000 &nbsp;⏐&nbsp;
+                <strong>Duration:</strong> 25 minutes total
+            </p>
+        </div>
+
+        <!-- ── STUDENT NAME ── -->
+        <div class="name-input-row">
+            <label for="studentName">👤 Student Name / ชื่อนักเรียน:</label>
+            <input type="text" id="studentName" placeholder="Enter your name / กรอกชื่อของคุณ" value="">
+        </div>
+
+        <!-- ═══════════════ STUDY NOTES TABLE ═══════════════ -->
+        <div class="study-table-wrapper" id="studyNotes">
+            <div class="table-header-bar">
+                📘 STUDY NOTE — บันทึกการเรียน &nbsp;|&nbsp; Lesson 1.2
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="study-table">
+                    <thead>
+                        <tr>
+                            <th style="width:5%;">#</th>
+                            <th style="width:22%;">ENGLISH (EN)</th>
+                            <th style="width:22%;">ภาษาไทย (TH)</th>
+                            <th style="width:28%;">EXAMPLE / ตัวอย่าง</th>
+                            <th style="width:23%;">KEY VOCABULARY</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="row-highlight">
+                            <td><strong>1</strong></td>
+                            <td><strong>Learning Objectives:</strong> Compare numbers up to 1,000,000 using &gt;, &lt;, = and arrange in ascending or descending order on a number line.</td>
+                            <td><strong>จุดประสงค์การเรียนรู้:</strong> นักเรียนสามารถเปรียบเทียบจำนวนถึง 1,000,000 โดยใช้ &gt;, &lt;, = และเรียงลำดับจากน้อยไปมากหรือมากไปน้อยบนเส้นจำนวน</td>
+                            <td>Compare: <strong>524,318 ___ 524,381</strong> → <span class="tag">&lt;</span></td>
+                            <td><span class="tag blue-tag">Compare = เปรียบเทียบ</span> <span class="tag blue-tag">Order = เรียงลำดับ</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>2</strong></td>
+                            <td><strong>Key Concept:</strong> To compare numbers, first compare digits in the highest place value. If equal, compare the next place value to the right.</td>
+                            <td><strong>แนวคิดสำคัญ:</strong> การเปรียบเทียบจำนวน เริ่มจากหลักที่มีค่ามากที่สุดก่อน ถ้าเท่ากันให้เปรียบเทียบหลักถัดไปทางขวา</td>
+                            <td><strong>98,765 &gt; 89,765</strong> (compare ten-thousands)</td>
+                            <td><span class="tag blue-tag">Place value = ค่าประจำหลัก</span></td>
+                        </tr>
+                        <tr class="row-highlight">
+                            <td><strong>3</strong></td>
+                            <td><strong>Symbols:</strong> &gt; means 'greater than'; &lt; means 'less than'; = means 'equal to'.</td>
+                            <td><strong>สัญลักษณ์:</strong> &gt; หมายถึง 'มากกว่า'; &lt; หมายถึง 'น้อยกว่า'; = หมายถึง 'เท่ากับ'</td>
+                            <td>7 &gt; 3; &nbsp; 4 &lt; 9; &nbsp; 5 = 5</td>
+                            <td><span class="tag">Greater = มากกว่า</span> <span class="tag">Less = น้อยกว่า</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>4</strong></td>
+                            <td><strong>Memory Trick:</strong> The alligator's mouth always opens toward the BIGGER number (it eats the bigger fish!).</td>
+                            <td><strong>เทคนิคจำ:</strong> ปากจระเข้จะอ้าไปทางจำนวนที่ 'มากกว่า' เสมอ (จระเข้กินปลาตัวใหญ่!)</td>
+                            <td>8 &gt; 3 — mouth opens to 8 🐊</td>
+                            <td><span class="tag gold-tag">Alligator = จระเข้</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>5</strong></td>
+                            <td><strong>Ascending Order:</strong> Arrange numbers from smallest to largest.</td>
+                            <td><strong>เรียงจากน้อยไปมาก:</strong> เรียงจำนวนจากน้อยที่สุดไปมากที่สุด</td>
+                            <td>12, 34, 56, 78, 90</td>
+                            <td><span class="tag">Ascending = น้อย→มาก</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>6</strong></td>
+                            <td><strong>Descending Order:</strong> Arrange numbers from largest to smallest.</td>
+                            <td><strong>เรียงจากมากไปน้อย:</strong> เรียงจำนวนจากมากที่สุดไปน้อยที่สุด</td>
+                            <td>90, 78, 56, 34, 12</td>
+                            <td><span class="tag">Descending = มาก→น้อย</span></td>
+                        </tr>
+                        <tr class="row-highlight">
+                            <td><strong>7</strong></td>
+                            <td><strong>Number Line:</strong> A number line shows numbers in order. Numbers on the right are larger; on the left are smaller.</td>
+                            <td><strong>เส้นจำนวน:</strong> เส้นจำนวนแสดงจำนวนตามลำดับ จำนวนทางขวามีค่ามากกว่า ทางซ้ายมีค่าน้อยกว่า</td>
+                            <td>←──100──200──300──400──500→</td>
+                            <td><span class="tag blue-tag">Number line = เส้นจำนวน</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>8</strong></td>
+                            <td><strong>Step-by-Step:</strong> Step 1: Count digits. More digits = bigger. Step 2: If equal, compare leftmost. Step 3: Stop at first different digit.</td>
+                            <td><strong>วิธีทำทีละขั้น:</strong> ขั้น 1: นับหลัก มากหลัก = ค่ามาก ขั้น 2: ถ้าหลักเท่ากัน เปรียบเทียบจากซ้ายสุด ขั้น 3: หยุดที่หลักแรกที่ต่างกัน</td>
+                            <td>Compare 4,567 and 4,576 → tens 6&lt;7 → 4,567 &lt; 4,576</td>
+                            <td><span class="tag blue-tag">Digit = ตัวเลข</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>9</strong></td>
+                            <td><strong>Real-Life:</strong> Comparing populations, prices, heights of mountains, or scores in a game.</td>
+                            <td><strong>การประยุกต์ใช้:</strong> ใช้เปรียบเทียบประชากร ราคาสินค้า ความสูงภูเขา หรือคะแนนในเกม</td>
+                            <td>Bangkok pop. &gt; Chiang Mai pop.</td>
+                            <td><span class="tag gold-tag">Population = ประชากร</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>10</strong></td>
+                            <td><strong>Common Mistakes:</strong> Confusing &lt; and &gt;; comparing wrong place values; forgetting commas.</td>
+                            <td><strong>ข้อผิดพลาดที่พบบ่อย:</strong> สับสน &lt; และ &gt;; เปรียบเทียบผิดหลัก; ลืมใส่จุลภาคในจำนวนใหญ่</td>
+                            <td>Wrong: 1234 vs 12,345 (count digits!)</td>
+                            <td><span class="tag" style="background:#FDECEC;color:#8B1A1A;">Mistake = ข้อผิดพลาด</span></td>
+                        </tr>
+                        <tr class="row-highlight">
+                            <td><strong>11</strong></td>
+                            <td><strong>Summary:</strong> Always compare from the LEFT (highest place value). Use &gt;, &lt;, = correctly. Practice with number lines daily.</td>
+                            <td><strong>สรุป:</strong> เปรียบเทียบจากซ้ายเสมอ (หลักสูงสุด) ใช้ &gt;, &lt;, = อย่างถูกต้อง ฝึกกับเส้นจำนวนทุกวัน</td>
+                            <td>Master the alligator trick! 🐊</td>
+                            <td><span class="tag gold-tag">Summary = สรุป</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ═══════════════ VISUALS ═══════════════ -->
+        <div class="visuals-row">
+            <!-- ALLIGATOR CARD -->
+            <div class="visual-card" id="alligatorCard">
+                <h3>🐊 Alligator Trick / เทคนิคจระเข้</h3>
+                <div class="alligator-demo">
+                    <div class="num-box" id="numLeft">8</div>
+                    <div class="gator-mouth" id="gatorIcon">🐊</div>
+                    <div class="num-box big" id="numRight">3</div>
+                </div>
+                <p class="alligator-label">The mouth opens toward <strong id="biggerLabel">8</strong> — the BIGGER number! &nbsp;ปากอ้าไปทางจำนวนที่มากกว่า!</p>
+                <div style="text-align:center;margin-top:8px;">
+                    <button class="btn btn-outline" onclick="swapAlligatorNumbers()" style="font-size:0.85rem;padding:8px 18px;">🔀 Swap Numbers / สลับตัวเลข</button>
+                </div>
+            </div>
+
+            <!-- NUMBER LINE CARD -->
+            <div class="visual-card" id="numberLineCard">
+                <h3>📏 Number Line / เส้นจำนวน</h3>
+                <div class="number-line-container">
+                    <div class="number-line-bar" style="margin:30px 40px 16px;">
+                        <div class="tick" style="left:0%;"></div>
+                        <div class="tick-label" style="left:0%;">100</div>
+                        <div class="tick" style="left:25%;"></div>
+                        <div class="tick-label" style="left:25%;">200</div>
+                        <div class="tick" style="left:50%;"></div>
+                        <div class="tick-label" style="left:50%;">300</div>
+                        <div class="tick" style="left:75%;"></div>
+                        <div class="tick-label" style="left:75%;">400</div>
+                        <div class="tick" style="left:100%;"></div>
+                        <div class="tick-label" style="left:100%;">500</div>
+                    </div>
+                    <span class="number-line-arrow-left">←</span>
+                    <span class="number-line-arrow-right">→</span>
+                </div>
+                <p class="number-line-caption">⬅️ Smaller (น้อยกว่า) &nbsp;&nbsp;|&nbsp;&nbsp; Larger (มากกว่า) ➔</p>
+                <p style="text-align:center;font-size:0.85rem;color:#7A6E5C;">Numbers on the <strong>right</strong> are always larger!</p>
+            </div>
+        </div>
+
+        <!-- ═══════════════ READING ACTIVITY (15 MIN) ═══════════════ -->
+        <div class="reading-section" id="readingSection">
+            <h2><span class="icon-circle">📖</span> Reading Activity — กิจกรรมการอ่าน (15 Minutes / นาที)</h2>
+            <p style="color:#5A4A2F;margin-bottom:6px;">
+                Carefully read the study notes above. Focus on the <strong>Key Concept</strong>, <strong>Symbols</strong>, <strong>Alligator Trick</strong>, and <strong>Step-by-Step Method</strong>. Use the timer below.
+            </p>
+            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:12px 0;">
+                <span style="font-weight:700;color:#1B2A4A;">⏱️ Reading Time Remaining / เวลาที่เหลือ:</span>
+                <span class="timer-display" id="readingTimer">15:00</span>
+                <button class="btn btn-primary" id="btnStartReading" onclick="startReadingTimer()">▶ Start Reading / เริ่มอ่าน</button>
+                <button class="btn btn-outline" id="btnSkipReading" onclick="skipToQuiz()" style="font-size:0.85rem;">⏭ Skip to Quiz / ข้ามไปแบบทดสอบ</button>
+            </div>
+            <p style="font-size:0.85rem;color:#7A6E5C;">📌 <em>Tip: After reading, look at the alligator visual and number line to reinforce your understanding.</em></p>
+            <ul class="reading-prompts" id="readingPrompts">
+                <li><span class="check-icon">☐</span> <strong>Minute 1–4:</strong> Read Sections 1–4 (Objectives, Key Concept, Symbols, Alligator Trick). Study the examples carefully.</li>
+                <li><span class="check-icon">☐</span> <strong>Minute 5–8:</strong> Read Sections 5–7 (Ascending, Descending, Number Line). Look at the number line visual.</li>
+                <li><span class="check-icon">☐</span> <strong>Minute 9–12:</strong> Read Sections 8–9 (Step-by-Step Method, Real-Life Application). Practice the steps mentally.</li>
+                <li><span class="check-icon">☐</span> <strong>Minute 13–15:</strong> Read Sections 10–11 (Common Mistakes, Summary). Review the alligator trick one more time!</li>
+            </ul>
+        </div>
+
+        <!-- ═══════════════ QUIZ SECTION (10 MIN) ═══════════════ -->
+        <div class="quiz-section" id="quizSection">
+            <h2><span class="icon-circle">✏️</span> Quiz — แบบทดสอบ (15 MCQs · 10 Minutes / นาที)</h2>
+            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:12px 0;">
+                <span style="font-weight:700;color:#1B2A4A;">⏱️ Quiz Time Remaining / เวลาสอบ:</span>
+                <span class="timer-display" id="quizTimer">10:00</span>
+                <button class="btn btn-primary" id="btnStartQuiz" onclick="startQuizTimer()">▶ Start Quiz / เริ่มสอบ</button>
+            </div>
+            <p style="font-size:0.85rem;color:#7A6E5C;">📌 <em>Answer all 15 questions. You may review your answers before submitting. The quiz auto-submits when time runs out.</em></p>
+
+            <form id="quizForm">
+                <!-- Questions generated by JS -->
+                <div id="questionsContainer"></div>
+                <div style="text-align:center;margin-top:20px;">
+                    <button type="button" class="btn btn-gold" id="btnSubmitQuiz" onclick="submitQuiz()" style="font-size:1.1rem;padding:14px 40px;">
+                        ✅ Submit Quiz / ส่งคำตอบ
+                    </button>
+                </div>
+            </form>
+
+            <!-- RESULTS PANEL -->
+            <div class="results-panel" id="resultsPanel">
+                <h3 style="text-align:center;color:#1B2A4A;">📊 Grading Report / รายงานผลคะแนน</h3>
+                <div class="score-big" id="scoreDisplay">0 / 15</div>
+                <div class="score-detail" id="percentageDisplay">0%</div>
+                <div style="text-align:center;" id="gradeBadge"></div>
+                <div style="text-align:center;margin-top:16px;" id="messageDisplay"></div>
+                <div style="text-align:center;margin-top:18px;">
+                    <button class="btn btn-gold" onclick="downloadReport()" style="font-size:1rem;">
+                        📥 Download Report (Word .doc) / ดาวน์โหลดรายงาน
+                    </button>
+                </div>
+                <div style="text-align:center;margin-top:10px;">
+                    <button class="btn btn-outline" onclick="resetQuiz()" style="font-size:0.9rem;">🔄 Retake Quiz / ทำแบบทดสอบใหม่</button>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /main-container -->
+
+    <script>
+        // ═══════════════ GLOBAL STATE ═══════════════
+        let readingTimerInterval = null;
+        let quizTimerInterval = null;
+        let readingSecondsRemaining = 15 * 60; // 15 minutes
+        let quizSecondsRemaining = 10 * 60; // 10 minutes
+        let readingActive = false;
+        let quizActive = false;
+        let quizSubmitted = false;
+
+        // ═══════════════ ALLIGATOR SWAP ═══════════════
+        function swapAlligatorNumbers() {
+            const numLeft = document.getElementById('numLeft');
+            const numRight = document.getElementById('numRight');
+            const biggerLabel = document.getElementById('biggerLabel');
+            const temp = numLeft.textContent;
+            numLeft.textContent = numRight.textContent;
+            numRight.textContent = temp;
+            // Determine which is bigger
+            const leftVal = parseInt(numLeft.textContent);
+            const rightVal = parseInt(numRight.textContent);
+            // Remove 'big' class from both
+            numLeft.classList.remove('big');
+            numRight.classList.remove('big');
+            if (leftVal > rightVal) {
+                numLeft.classList.add('big');
+                biggerLabel.textContent = numLeft.textContent;
+            } else if (rightVal > leftVal) {
+                numRight.classList.add('big');
+                biggerLabel.textContent = numRight.textContent;
+            } else {
+                // equal
+                biggerLabel.textContent = 'both (equal)';
+            }
+        }
+
+        // ═══════════════ READING TIMER ═══════════════
+        function startReadingTimer() {
+            if (readingActive) return;
+            readingActive = true;
+            document.getElementById('btnStartReading').disabled = true;
+            document.getElementById('btnStartReading').textContent = '⏳ Reading...';
+            updateReadingDisplay();
+            readingTimerInterval = setInterval(() => {
+                readingSecondsRemaining--;
+                updateReadingDisplay();
+                if (readingSecondsRemaining <= 0) {
+                    clearInterval(readingTimerInterval);
+                    readingActive = false;
+                    document.getElementById('readingTimer').classList.remove('warning');
+                    document.getElementById('readingTimer').textContent = '00:00';
+                    // Auto-scroll to quiz
+                    document.getElementById('quizSection').scrollIntoView({ behavior: 'smooth' });
+                    highlightReadingComplete();
+                }
+            }, 1000);
+        }
+
+        function updateReadingDisplay() {
+            const mins = Math.floor(readingSecondsRemaining / 60);
+            const secs = readingSecondsRemaining % 60;
+            const display = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+            const timerEl = document.getElementById('readingTimer');
+            timerEl.textContent = display;
+            if (readingSecondsRemaining <= 60) {
+                timerEl.classList.add('warning');
+            } else {
+                timerEl.classList.remove('warning');
+            }
+        }
+
+        function highlightReadingComplete() {
+            const prompts = document.querySelectorAll('#readingPrompts li .check-icon');
+            prompts.forEach(p => { p.textContent = '✅'; });
+            document.getElementById('btnStartReading').textContent = '✅ Reading Complete';
+        }
+
+        function skipToQuiz() {
+            if (readingTimerInterval) {
+                clearInterval(readingTimerInterval);
+                readingActive = false;
+            }
+            readingSecondsRemaining = 0;
+            document.getElementById('readingTimer').textContent = '00:00';
+            document.getElementById('readingTimer').classList.remove('warning');
+            document.getElementById('btnStartReading').disabled = true;
+            document.getElementById('btnStartReading').textContent = '⏭ Skipped';
+            highlightReadingComplete();
+            document.getElementById('quizSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ═══════════════ QUIZ QUESTIONS ═══════════════
+        const quizQuestions = [{
+            id: 1,
+            textEN: 'Compare: 524,318 ___ 524,381',
+            textTH: 'เปรียบเทียบ: 524,318 ___ 524,381',
+            options: ['>', '<', '=', 'None'],
+            correct: 1, // '<'
+            explainEN: 'Compare tens digit: 1 < 8, so 524,318 < 524,381.',
+            explainTH: 'เปรียบเทียบหลักสิบ: 1 < 8 ดังนั้น 524,318 < 524,381'
+        }, {
+            id: 2,
+            textEN: 'Which symbol makes this true? 98,765 ___ 89,765',
+            textTH: 'สัญลักษณ์ใดทำให้ถูกต้อง? 98,765 ___ 89,765',
+            options: ['<', '>', '=', '+'],
+            correct: 1, // '>'
+            explainEN: 'Compare ten-thousands: 9 > 8, so 98,765 > 89,765.',
+            explainTH: 'เปรียบเทียบหลักหมื่น: 9 > 8 ดังนั้น 98,765 > 89,765'
+        }, {
+            id: 3,
+            textEN: 'Arrange in ASCENDING order: 45, 12, 89, 34, 67',
+            textTH: 'เรียงจากน้อยไปมาก: 45, 12, 89, 34, 67',
+            options: ['12, 34, 45, 67, 89', '89, 67, 45, 34, 12', '12, 45, 34, 67, 89', '45, 12, 89, 34, 67'],
+            correct: 0,
+            explainEN: 'Ascending = smallest to largest: 12, 34, 45, 67, 89.',
+            explainTH: 'น้อยไปมาก = จากน้อยสุดไปมากสุด: 12, 34, 45, 67, 89'
+        }, {
+            id: 4,
+            textEN: 'Which number is larger: 234,567 or 234,576?',
+            textTH: 'จำนวนใดมีค่ามากกว่า: 234,567 หรือ 234,576?',
+            options: ['234,567', '234,576', 'Both are equal', 'Cannot tell'],
+            correct: 1,
+            explainEN: 'Compare tens: 6 < 7, so 234,576 is larger.',
+            explainTH: 'เปรียบเทียบหลักสิบ: 6 < 7 ดังนั้น 234,576 มากกว่า'
+        }, {
+            id: 5,
+            textEN: 'Compare: 1,000,000 ___ 999,999',
+            textTH: 'เปรียบเทียบ: 1,000,000 ___ 999,999',
+            options: ['<', '>', '=', '≈'],
+            correct: 1, // '>'
+            explainEN: '1,000,000 has 7 digits; 999,999 has 6 digits. More digits = bigger.',
+            explainTH: '1,000,000 มี 7 หลัก; 999,999 มี 6 หลัก จำนวนหลักมาก = ค่ามากกว่า'
+        }, {
+            id: 6,
+            textEN: 'On a number line, numbers on the RIGHT are always:',
+            textTH: 'บนเส้นจำนวน จำนวนทางขวามือจะมีค่า:',
+            options: ['Smaller / น้อยกว่า', 'Larger / มากกว่า', 'The same / เท่ากัน', 'Negative / ติดลบ'],
+            correct: 1,
+            explainEN: 'Numbers on the right are larger; on the left are smaller.',
+            explainTH: 'จำนวนทางขวามีค่ามากกว่า ทางซ้ายมีค่าน้อยกว่า'
+        }, {
+            id: 7,
+            textEN: 'Arrange in DESCENDING order: 56,000; 65,000; 50,600; 60,500',
+            textTH: 'เรียงจากมากไปน้อย: 56,000; 65,000; 50,600; 60,500',
+            options: ['50,600; 56,000; 60,500; 65,000', '65,000; 60,500; 56,000; 50,600',
+                '65,000; 56,000; 60,500; 50,600', '60,500; 65,000; 56,000; 50,600'
+            ],
+            correct: 1,
+            explainEN: 'Descending = largest to smallest: 65,000; 60,500; 56,000; 50,600.',
+            explainTH: 'มากไปน้อย = จากมากสุดไปน้อยสุด: 65,000; 60,500; 56,000; 50,600'
+        }, {
+            id: 8,
+            textEN: 'Compare: 345,678 ___ 345,687',
+            textTH: 'เปรียบเทียบ: 345,678 ___ 345,687',
+            options: ['>', '<', '=', '≠'],
+            correct: 1, // '<'
+            explainEN: 'Compare tens: 7 < 8, so 345,678 < 345,687.',
+            explainTH: 'เปรียบเทียบหลักสิบ: 7 < 8 ดังนั้น 345,678 < 345,687'
+        }, {
+            id: 9,
+            textEN: 'Which is correct? 7,890 ___ 7,809',
+            textTH: 'ข้อใดถูกต้อง? 7,890 ___ 7,809',
+            options: ['7,890 < 7,809', '7,890 > 7,809', '7,890 = 7,809', '7,890 + 7,809'],
+            correct: 1,
+            explainEN: 'Compare hundreds: 8 > 0, so 7,890 > 7,809.',
+            explainTH: 'เปรียบเทียบหลักร้อย: 8 > 0 ดังนั้น 7,890 > 7,809'
+        }, {
+            id: 10,
+            textEN: 'The alligator mouth opens toward which number in: 456 ___ 465?',
+            textTH: 'ปากจระเข้อ้าไปทางจำนวนใด: 456 ___ 465?',
+            options: ['456', '465', 'Both', 'Neither'],
+            correct: 1,
+            explainEN: 'Compare tens: 5 < 6, so 465 is bigger. Mouth opens to 465.',
+            explainTH: 'เปรียบเทียบหลักสิบ: 5 < 6 ดังนั้น 465 มากกว่า ปากอ้าไปทาง 465'
+        }, {
+            id: 11,
+            textEN: 'What is the FIRST step when comparing 45,678 and 4,567?',
+            textTH: 'ขั้นตอนแรกในการเปรียบเทียบ 45,678 และ 4,567 คืออะไร?',
+            options: ['Compare the ones digit', 'Count the number of digits', 'Add them together', 'Look at the number line'],
+            correct: 1,
+            explainEN: 'Step 1: Count digits. 45,678 has 5 digits; 4,567 has 4 digits. More digits = bigger.',
+            explainTH: 'ขั้นที่ 1: นับจำนวนหลัก 45,678 มี 5 หลัก; 4,567 มี 4 หลัก หลักมาก = ค่ามาก'
+        }, {
+            id: 12,
+            textEN: 'Compare: 890,123 ___ 890,132',
+            textTH: 'เปรียบเทียบ: 890,123 ___ 890,132',
+            options: ['>', '<', '=', '~'],
+            correct: 1, // '<'
+            explainEN: 'Compare tens: 2 < 3, so 890,123 < 890,132.',
+            explainTH: 'เปรียบเทียบหลักสิบ: 2 < 3 ดังนั้น 890,123 < 890,132'
+        }, {
+            id: 13,
+            textEN: 'Ascending order of: 123,456; 123,465; 123,546 is:',
+            textTH: 'เรียงจากน้อยไปมากของ: 123,456; 123,465; 123,546 คือ:',
+            options: ['123,546; 123,465; 123,456', '123,456; 123,465; 123,546', '123,465; 123,456; 123,546',
+                '123,546; 123,456; 123,465'
+            ],
+            correct: 1,
+            explainEN: 'Compare: 123,456 < 123,465 < 123,546 (tens then hundreds).',
+            explainTH: 'เปรียบเทียบ: 123,456 < 123,465 < 123,546 (หลักสิบแล้วหลักร้อย)'
+        }, {
+            id: 14,
+            textEN: 'Which place value do you compare FIRST in 567,890 and 576,890?',
+            textTH: 'เปรียบเทียบหลักใดก่อนใน 567,890 และ 576,890?',
+            options: ['Ones / หลักหน่วย', 'Tens / หลักสิบ', 'Hundred-thousands / หลักแสน', 'Ten-thousands / หลักหมื่น'],
+            correct: 2,
+            explainEN: 'Compare from the leftmost: hundred-thousands (5 vs 5 equal, then ten-thousands 6 vs 7).',
+            explainTH: 'เปรียบเทียบจากซ้ายสุด: หลักแสน (5 กับ 5 เท่ากัน) แล้วหลักหมื่น (6 กับ 7)'
+        }, {
+            id: 15,
+            textEN: 'City A has 856,000 people; City B has 865,000. Which city is larger?',
+            textTH: 'เมือง A มีประชากร 856,000 คน; เมือง B มี 865,000 คน เมืองใดใหญ่กว่า?',
+            options: ['City A / เมือง A', 'City B / เมือง B', 'Both equal / เท่ากัน', 'Not enough info'],
+            correct: 1,
+            explainEN: 'Compare ten-thousands: 5 < 6, so 865,000 > 856,000. City B is larger.',
+            explainTH: 'เปรียบเทียบหลักหมื่น: 5 < 6 ดังนั้น 865,000 > 856,000 เมือง B ใหญ่กว่า'
+        }];
+
+        // ═══════════════ RENDER QUIZ ═══════════════
+        function renderQuiz() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+            quizQuestions.forEach((q, index) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-question';
+                div.innerHTML = `
+                    <span class="q-number">${q.id}</span>
+                    <span class="q-text">${q.textEN}</span>
+                    <br><span style="color:#5A4A2F;font-size:0.88rem;">${q.textTH}</span>
+                    <div class="options-row">
+                        ${q.options.map((opt, oi) => `
+                            <label>
+                                <input type="radio" name="q${q.id}" value="${oi}" id="q${q.id}_opt${oi}">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // ═══════════════ QUIZ TIMER ═══════════════
+        function startQuizTimer() {
+            if (quizActive || quizSubmitted) return;
+            quizActive = true;
+            document.getElementById('btnStartQuiz').disabled = true;
+            document.getElementById('btnStartQuiz').textContent = '⏳ Quiz in Progress...';
+            updateQuizDisplay();
+            quizTimerInterval = setInterval(() => {
+                quizSecondsRemaining--;
+                updateQuizDisplay();
+                if (quizSecondsRemaining <= 0) {
+                    clearInterval(quizTimerInterval);
+                    quizActive = false;
+                    document.getElementById('quizTimer').classList.remove('warning');
+                    document.getElementById('quizTimer').textContent = '00:00';
+                    submitQuiz(true);
+                }
+            }, 1000);
+        }
+
+        function updateQuizDisplay() {
+            const mins = Math.floor(quizSecondsRemaining / 60);
+            const secs = quizSecondsRemaining % 60;
+            const display = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+            const timerEl = document.getElementById('quizTimer');
+            timerEl.textContent = display;
+            if (quizSecondsRemaining <= 60) {
+                timerEl.classList.add('warning');
+            } else {
+                timerEl.classList.remove('warning');
+            }
+        }
+
+        // ═══════════════ SUBMIT QUIZ ═══════════════
+        function submitQuiz(autoSubmit = false) {
+            if (quizSubmitted) return;
+            quizSubmitted = true;
+            if (quizTimerInterval) {
+                clearInterval(quizTimerInterval);
+                quizActive = false;
+            }
+            document.getElementById('btnSubmitQuiz').disabled = true;
+            document.getElementById('btnStartQuiz').disabled = true;
+
+            let correctCount = 0;
+            const results = [];
+
+            quizQuestions.forEach(q => {
+                const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                const isCorrect = selected && parseInt(selected.value) === q.correct;
+                if (isCorrect) correctCount++;
+                results.push({
+                    id: q.id,
+                    questionEN: q.textEN,
+                    questionTH: q.textTH,
+                    selected: selected ? parseInt(selected.value) : null,
+                    selectedLabel: selected ? q.options[parseInt(selected.value)] : '(No answer / ไม่ตอบ)',
+                    correct: q.correct,
+                    correctLabel: q.options[q.correct],
+                    isCorrect: isCorrect,
+                    explainEN: q.explainEN,
+                    explainTH: q.explainTH
+                });
+                // Highlight correct/incorrect in the UI
+                const qDiv = document.querySelector(`input[name="q${q.id}"]`)?.closest('.quiz-question');
+                if (qDiv) {
+                    if (isCorrect) {
+                        qDiv.style.borderLeft = '4px solid #5A8F6A';
+                        qDiv.style.background = '#F6FAF6';
+                    } else {
+                        qDiv.style.borderLeft = '4px solid #C1554B';
+                        qDiv.style.background = '#FDF7F6';
+                    }
+                    // Disable all radios in this question
+                    const radios = qDiv.querySelectorAll('input[type="radio"]');
+                    radios.forEach(r => { r.disabled = true; });
+                }
+            });
+
+            const percentage = Math.round((correctCount / quizQuestions.length) * 100);
+
+            // Display results
+            document.getElementById('scoreDisplay').textContent = correctCount + ' / ' + quizQuestions.length;
+            document.getElementById('percentageDisplay').textContent = percentage + '%';
+            const gradeBadge = document.getElementById('gradeBadge');
+            const messageDisplay = document.getElementById('messageDisplay');
+            if (percentage >= 80) {
+                gradeBadge.innerHTML =
+                    '<span class="grade-indicator grade-excellent">🌟 Excellent / ยอดเยี่ยม!</span>';
+                messageDisplay.innerHTML =
+                    '<p style="color:#3D6B45;">You have a strong understanding of comparing and ordering numbers! 🎉<br>คุณเข้าใจการเปรียบเทียบและเรียงลำดับจำนวนได้ดีมาก!</p>';
+            } else if (percentage >= 50) {
+                gradeBadge.innerHTML =
+                '<span class="grade-indicator grade-good">👍 Good / ดี</span>';
+                messageDisplay.innerHTML =
+                    '<p style="color:#3A5F85;">Good effort! Review the alligator trick and number line again.<br>ทำได้ดี! ทบทวนเทคนิคจระเข้และเส้นจำนวนอีกครั้ง</p>';
+            } else {
+                gradeBadge.innerHTML =
+                    '<span class="grade-indicator grade-needs-work">📚 Needs More Practice / ต้องฝึกเพิ่ม</span>';
+                messageDisplay.innerHTML =
+                    '<p style="color:#8B6914;">Keep practicing! Focus on place value comparison and the step-by-step method.<br>ฝึกต่อไป! เน้นการเปรียบเทียบค่าประจำหลักและวิธีทำทีละขั้น</p>';
+            }
+
+            document.getElementById('resultsPanel').classList.add('show');
+            document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth' });
+
+            // Store results for download
+            window._quizResults = {
+                correctCount,
+                total: quizQuestions.length,
+                percentage,
+                results,
+                studentName: document.getElementById('studentName').value.trim() || 'Student',
+                date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+                time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+            };
+
+            if (autoSubmit) {
+                alert('⏰ Time is up! Your quiz has been auto-submitted. / หมดเวลา! แบบทดสอบถูกส่งโดยอัตโนมัติ');
+            }
+        }
+
+        // ═══════════════ DOWNLOAD REPORT AS WORD DOC ═══════════════
+        function downloadReport() {
+            if (!window._quizResults) {
+                alert('Please submit the quiz first. / กรุณาส่งแบบทดสอบก่อน');
+                return;
+            }
+            const r = window._quizResults;
+            const gradeLabel = r.percentage >= 80 ? 'Excellent / ยอดเยี่ยม' : r.percentage >= 50 ? 'Good / ดี' :
+                'Needs More Practice / ต้องฝึกเพิ่ม';
+
+            // Build HTML for Word document
+            let rowsHTML = '';
+            r.results.forEach((res, i) => {
+                const statusIcon = res.isCorrect ? '✅' : '❌';
+                const rowStyle = res.isCorrect ? 'background:#F6FAF6;' : 'background:#FDF7F6;';
+                rowsHTML += `
+                <tr style="${rowStyle}">
+                    <td style="border:1px solid #ccc;padding:8px;text-align:center;">${res.id}</td>
+                    <td style="border:1px solid #ccc;padding:8px;">${res.questionEN}<br><small>${res.questionTH}</small></td>
+                    <td style="border:1px solid #ccc;padding:8px;text-align:center;">${res.selectedLabel}</td>
+                    <td style="border:1px solid #ccc;padding:8px;text-align:center;">${res.correctLabel}</td>
+                    <td style="border:1px solid #ccc;padding:8px;text-align:center;">${statusIcon}</td>
+                    <td style="border:1px solid #ccc;padding:8px;font-size:0.85em;">${res.explainEN}<br><small>${res.explainTH}</small></td>
+                </tr>`;
+            });
+
+            const docHTML = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                  xmlns:w="urn:schemas-microsoft-com:office:word"
+                  xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+                <meta charset="UTF-8">
+                <title>Grading Report - Lesson 1.2</title>
+                <style>
+                    body { font-family: 'Times New Roman', serif; font-size: 14px; color: #1B2A4A; padding: 20px; }
+                    h1 { color: #1B2A4A; border-bottom: 3px solid #B8973E; padding-bottom: 8px; }
+                    h2 { color: #253D5B; }
+                    table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+                    th { background: #1B2A4A; color: #FFF; padding: 10px; border: 1px solid #1B2A4A; }
+                    .summary-box { background: #FFFDF7; border: 2px solid #B8973E; padding: 16px; margin: 16px 0; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>📊 Grading Report — รายงานผลคะแนน</h1>
+    <p><strong>Lesson 1.2 – Comparing & Ordering Numbers</strong> | บทที่ 1.2 – การเปรียบเทียบและเรียงลำดับจำนวน</p>
+    <p><strong>Student / นักเรียน:</strong> ${r.studentName} &nbsp;|&nbsp; <strong>Date / วันที่:</strong> ${r.date} &nbsp;|&nbsp; <strong>Time / เวลา:</strong> ${r.time}</p>
+    <div class="summary-box">
+        <h2>Overall Score / คะแนนรวม: ${r.correctCount} / ${r.total} (${r.percentage}%)</h2>
+        <p><strong>Grade Level / ระดับ:</strong> ${gradeLabel}</p>
+        <p><strong>Curriculum:</strong> Strand 1: Numbers & Operations | Unit 1: Whole Numbers | MA 1.1 | Grade 5</p>
+    </div>
+    <h2>Detailed Results / ผลลัพธ์โดยละเอียด</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th><th>Question / คำถาม</th><th>Your Answer / คำตอบ</th><th>Correct Answer / เฉลย</th><th>Result</th><th>Explanation / คำอธิบาย</th>
+            </tr>
+        </thead>
+        <tbody>
+            ${rowsHTML}
+        </tbody>
+    </table>
+    <p style="text-align:center;margin-top:20px;color:#7A6E5C;"><em>Generated by Lesson 1.2 Quiz System | MA 1.1 | Grade 5 Bilingual Math</em></p>
+</body>
+</html>`;
+
+const blob = new Blob([docHTML], { type: 'application/msword' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `Grading_Report_Lesson1.2_${r.studentName.replace(/\s+/g,'_')}.doc`;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+}
+
+// ═══════════════ RESET QUIZ ═══════════════
+function resetQuiz() {
+quizSubmitted = false;
+quizActive = false;
+if (quizTimerInterval) clearInterval(quizTimerInterval);
+quizSecondsRemaining = 10 * 60;
+document.getElementById('quizTimer').textContent = '10:00';
+document.getElementById('quizTimer').classList.remove('warning');
+document.getElementById('btnSubmitQuiz').disabled = false;
+document.getElementById('btnStartQuiz').disabled = false;
+document.getElementById('btnStartQuiz').textContent = '▶ Start Quiz / เริ่มสอบ';
+document.getElementById('resultsPanel').classList.remove('show');
+// Reset all radio buttons
+document.querySelectorAll('#quizForm input[type="radio"]').forEach(r => {
+r.checked = false;
+r.disabled = false;
+});
+// Reset question highlights
+document.querySelectorAll('.quiz-question').forEach(qDiv => {
+qDiv.style.borderLeft = '';
+qDiv.style.background = '';
+});
+window._quizResults = null;
+document.getElementById('quizSection').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ═══════════════ INIT ═══════════════
+function init() {
+renderQuiz();
+// Set initial timer displays
+document.getElementById('readingTimer').textContent = '15:00';
+document.getElementById('quizTimer').textContent = '10:00';
+// Set initial alligator state
+document.getElementById('numLeft').classList.add('big');
+document.getElementById('biggerLabel').textContent = '8';
+}
+
+// Run on load
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
